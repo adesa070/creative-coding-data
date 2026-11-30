@@ -112,7 +112,7 @@ void draw()
   int safariLeafIndex = 0;
   int tachimangaLeafIndex = 0;
   
-  background(240);
+  background(225, 240, 250);
   fill(0);
   
   textAlign(CENTER);
@@ -124,13 +124,20 @@ void draw()
   rect(0, 500, 600, 100);
   
   stroke(40,130,60);
+  strokeWeight(3);
   line(ttX, 500, ttX, 90);
   
   fill(255,247,3);
   stroke(255,247,3);
-  circle(ttX, 80, 20);
+  circle(ttX - 8, 80, 12);
+  circle(ttX + 8, 80, 12);
+  circle(ttX, 80 - 8, 12);
+  circle(ttX, 80 + 8, 12);
+  fill(50,21,21);
+  stroke(50,21,21);
+  circle(ttX, 80, 10);
   
-  fill(0);
+  fill(255);
   textSize(14);
   text("Tiktok", ttX,513);
   
@@ -139,9 +146,15 @@ void draw()
   
   fill(117,183,247);
   stroke(117,183,247);
-  circle(discordX, 80, 20);
+  circle(discordX - 8, 80, 12);
+  circle(discordX + 8, 80, 12);
+  circle(discordX, 80 - 8, 12);
+  circle(discordX, 80 + 8, 12);
+  fill(50,21,21);
+  stroke(50,21,21);
+  circle(discordX, 80, 10);
   
-  fill(0);
+  fill(255);
   textSize(14);
   text("Discord",discordX,513);
   
@@ -150,9 +163,15 @@ void draw()
   
   fill(255,10,166);
   stroke(255,10,166);
-  circle(whatsappX, 80, 20);
+  circle(whatsappX - 8, 80, 12);
+  circle(whatsappX + 8, 80, 12);
+  circle(whatsappX, 80 - 8, 12);
+  circle(whatsappX, 80 + 8, 12);
+  fill(50,21,21);
+  stroke(50,21,21);
+  circle(whatsappX, 80, 10);
   
-  fill(0);
+  fill(255);
   textSize(14);
   text("Whatsapp",whatsappX,513);
   
@@ -161,9 +180,15 @@ void draw()
   
   fill(252,75,5);
   stroke(252,75,5);
-  circle(safariX, 80, 20);
+  circle(safariX - 8, 80, 12);
+  circle(safariX + 8, 80, 12);
+  circle(safariX, 80 - 8, 12);
+  circle(safariX, 80 + 8, 12);
+  fill(50,21,21);
+  stroke(50,21,21);
+  circle(safariX, 80, 10);
   
-  fill(0);
+  fill(255);
   textSize(14);
   text("Safari",safariX,513);
   
@@ -172,15 +197,22 @@ void draw()
   
   fill(41,27,121);
   stroke(41,27,121);
-  circle(tachimangaX, 80, 20);
+  circle(tachimangaX - 8, 80, 12);
+  circle(tachimangaX + 8, 80, 12);
+  circle(tachimangaX, 80 - 8, 12);
+  circle(tachimangaX, 80 + 8, 12);
+  fill(50,21,21);
+  stroke(50,21,21);
+  circle(tachimangaX, 80, 10);
   
-  fill(0);
+  fill(255);
   textSize(14);
   text("Tachimanga", tachimangaX, 513);
   
   for (int i = 0; i < observations.size(); i++)
   {
     int leafSize = calculateLeafSize(observations.get(i).minutes);
+    float leafHeight = leafSize / 2.0;
     int leafX = getPlantX(observations.get(i).app);
 
     if (observations.get(i).app.equals("Tiktok"))
@@ -188,7 +220,15 @@ void draw()
         int leafY = 480 - (ttLeafIndex * 20);
         fill(255,247,3);
         noStroke();
-        ellipse(leafX, leafY, leafSize, 10);
+        if (ttLeafIndex % 2 == 0)
+        {
+           ellipse(leafX - leafSize / 2.0, leafY, leafSize, leafHeight);
+        }
+    
+        else
+        {
+           ellipse(leafX + leafSize / 2.0, leafY, leafSize, leafHeight);
+        }
         ttLeafIndex++;    
     }
   
@@ -197,7 +237,15 @@ void draw()
         int leafY = 480 - (discordLeafIndex * 20);
         fill(117,183,247);
         noStroke();
-        ellipse(leafX, leafY, leafSize, 10);
+        if (discordLeafIndex % 2 == 0)
+        {
+           ellipse(leafX - leafSize / 2.0, leafY, leafSize, leafHeight);
+        }
+    
+        else
+        {
+           ellipse(leafX + leafSize / 2.0, leafY, leafSize, leafHeight);
+        }
         discordLeafIndex++;
     }
     
@@ -207,7 +255,15 @@ void draw()
         int leafY = 480 - (whatsappLeafIndex * 20);
         fill(255,10,166);
         noStroke();
-        ellipse(leafX, leafY, leafSize, 10);
+        if (whatsappLeafIndex % 2 == 0)
+        {
+           ellipse(leafX - leafSize / 2.0, leafY, leafSize, leafHeight);
+        }
+    
+        else
+        {
+           ellipse(leafX + leafSize / 2.0, leafY, leafSize, leafHeight);
+        }
         whatsappLeafIndex++;
     }
     
@@ -217,7 +273,15 @@ void draw()
         int leafY = 480 - (safariLeafIndex * 20);
         fill(252,75,5);
         noStroke();
-        ellipse(leafX, leafY, leafSize, 10);
+        if (safariLeafIndex % 2 == 0)
+        {
+           ellipse(leafX - leafSize / 2.0, leafY, leafSize, leafHeight);
+        }
+    
+        else
+        {
+           ellipse(leafX + leafSize / 2.0, leafY, leafSize, leafHeight);
+        }
         safariLeafIndex++;
     }
     
@@ -227,7 +291,15 @@ void draw()
         int leafY = 480 - (tachimangaLeafIndex * 20);
         fill(41,27,121);
         noStroke();
-        ellipse(leafX, leafY, leafSize, 10);
+        if (tachimangaLeafIndex % 2 == 0)
+        {
+           ellipse(leafX - leafSize / 2.0, leafY, leafSize, leafHeight);
+        }
+    
+        else
+        {
+           ellipse(leafX + leafSize / 2.0, leafY, leafSize, leafHeight);
+        }
         tachimangaLeafIndex++;
     }   
   } 
@@ -248,4 +320,4 @@ class Observation
      minutes = screenMinutes;
      category = appCategory;
    }
-} 
+}
