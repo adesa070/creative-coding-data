@@ -127,8 +127,8 @@ void draw()
   strokeWeight(3);
   line(ttX, 500, ttX, 90);
   
-  fill(255,247,3);
-  stroke(255,247,3);
+  fill(194,140,0);
+  stroke(194,140,0);
   circle(ttX - 8, 80, 12);
   circle(ttX + 8, 80, 12);
   circle(ttX, 80 - 8, 12);
@@ -144,8 +144,8 @@ void draw()
   stroke(40,130,60);
   line(discordX, 500, discordX, 90);
   
-  fill(117,183,247);
-  stroke(117,183,247);
+  fill(66,109,181);
+  stroke(66,109,181);
   circle(discordX - 8, 80, 12);
   circle(discordX + 8, 80, 12);
   circle(discordX, 80 - 8, 12);
@@ -161,8 +161,8 @@ void draw()
   stroke(40,130,60);
   line(whatsappX, 500, whatsappX, 90);
   
-  fill(255,10,166);
-  stroke(255,10,166);
+  fill(199,61,130);
+  stroke(199,61,130);
   circle(whatsappX - 8, 80, 12);
   circle(whatsappX + 8, 80, 12);
   circle(whatsappX, 80 - 8, 12);
@@ -178,8 +178,8 @@ void draw()
   stroke(40,130,60);
   line(safariX, 500, safariX, 90);
   
-  fill(252,75,5);
-  stroke(252,75,5);
+  fill(217,91,32);
+  stroke(217,91,32);
   circle(safariX - 8, 80, 12);
   circle(safariX + 8, 80, 12);
   circle(safariX, 80 - 8, 12);
@@ -195,8 +195,8 @@ void draw()
   stroke(40,130,60);
   line(tachimangaX, 500, tachimangaX, 90);
   
-  fill(41,27,121);
-  stroke(41,27,121);
+  fill(85,53,140);
+  stroke(85,53,140);
   circle(tachimangaX - 8, 80, 12);
   circle(tachimangaX + 8, 80, 12);
   circle(tachimangaX, 80 - 8, 12);
@@ -209,6 +209,12 @@ void draw()
   textSize(14);
   text("Tachimanga", tachimangaX, 513);
   
+  fill(255);
+  textSize(12);
+  text("Each plant represents an app", 300, 540);
+  text("Each leaf represents one day's screen time", 300, 560);
+  text("Larger leaves represent more minutes", 300, 580);
+  
   for (int i = 0; i < observations.size(); i++)
   {
     int leafSize = calculateLeafSize(observations.get(i).minutes);
@@ -218,7 +224,7 @@ void draw()
     if (observations.get(i).app.equals("Tiktok"))
     {
         int leafY = 480 - (ttLeafIndex * 20);
-        fill(255,247,3);
+        fill(194,140,0);
         noStroke();
         if (ttLeafIndex % 2 == 0)
         {
@@ -235,7 +241,7 @@ void draw()
     if (observations.get(i).app.equals("Discord"))
     {
         int leafY = 480 - (discordLeafIndex * 20);
-        fill(117,183,247);
+        fill(66,109,181);
         noStroke();
         if (discordLeafIndex % 2 == 0)
         {
@@ -253,7 +259,7 @@ void draw()
     if (observations.get(i).app.equals("Whatsapp"))
     {
         int leafY = 480 - (whatsappLeafIndex * 20);
-        fill(255,10,166);
+        fill(199,61,130);
         noStroke();
         if (whatsappLeafIndex % 2 == 0)
         {
@@ -271,7 +277,7 @@ void draw()
     if (observations.get(i).app.equals("Safari"))
     {
         int leafY = 480 - (safariLeafIndex * 20);
-        fill(252,75,5);
+        fill(217,91,32);
         noStroke();
         if (safariLeafIndex % 2 == 0)
         {
@@ -289,7 +295,7 @@ void draw()
     if (observations.get(i).app.equals("Tachimanga"))
     {
         int leafY = 480 - (tachimangaLeafIndex * 20);
-        fill(41,27,121);
+        fill(85,53,140);
         noStroke();
         if (tachimangaLeafIndex % 2 == 0)
         {
