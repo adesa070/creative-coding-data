@@ -6,6 +6,7 @@ int tachimangaX = 540;
 
 Table data;
 ArrayList<Observation> observations = new ArrayList<Observation>();
+Observation selectedObservation = null;
 
 int calculateLeafSize(int minutes)
 {
@@ -226,15 +227,29 @@ void draw()
         int leafY = 480 - (ttLeafIndex * 20);
         fill(194,140,0);
         noStroke();
+        float leafCentreX = 0;
+        
         if (ttLeafIndex % 2 == 0)
         {
-           ellipse(leafX - leafSize / 2.0, leafY, leafSize, leafHeight);
+           leafCentreX = leafX - leafSize / 2.0;
+           ellipse(leafCentreX, leafY, leafSize, leafHeight);
         }
     
         else
         {
-           ellipse(leafX + leafSize / 2.0, leafY, leafSize, leafHeight);
+           leafCentreX = leafX + leafSize / 2.0;
+           ellipse(leafCentreX, leafY, leafSize, leafHeight);
         }
+        
+        float dx = (mouseX - leafCentreX) / (leafSize / 2.0);
+        float dy = (mouseY - leafY) / (leafHeight / 2.0);
+        
+        boolean inside = (dx * dx + dy * dy <= 1);
+        
+        if(mousePressed && inside)
+        {
+           selectedObservation = observations.get(i);
+        }       
         ttLeafIndex++;    
     }
   
@@ -243,15 +258,28 @@ void draw()
         int leafY = 480 - (discordLeafIndex * 20);
         fill(66,109,181);
         noStroke();
+        float leafCentreX = 0;
         if (discordLeafIndex % 2 == 0)
         {
-           ellipse(leafX - leafSize / 2.0, leafY, leafSize, leafHeight);
+           leafCentreX = leafX - leafSize / 2.0;
+           ellipse(leafCentreX, leafY, leafSize, leafHeight);
         }
     
         else
         {
-           ellipse(leafX + leafSize / 2.0, leafY, leafSize, leafHeight);
+           leafCentreX = leafX + leafSize / 2.0;
+           ellipse(leafCentreX, leafY, leafSize, leafHeight);
         }
+        
+        float dx = (mouseX - leafCentreX) / (leafSize / 2.0);
+        float dy = (mouseY - leafY) / (leafHeight / 2.0);
+        
+        boolean inside = (dx * dx + dy * dy <= 1);
+        
+        if(mousePressed && inside)
+        {
+           selectedObservation = observations.get(i);
+        }       
         discordLeafIndex++;
     }
     
@@ -261,15 +289,28 @@ void draw()
         int leafY = 480 - (whatsappLeafIndex * 20);
         fill(199,61,130);
         noStroke();
+        float leafCentreX = 0;
         if (whatsappLeafIndex % 2 == 0)
         {
-           ellipse(leafX - leafSize / 2.0, leafY, leafSize, leafHeight);
+           leafCentreX = leafX - leafSize / 2.0;
+           ellipse(leafCentreX, leafY, leafSize, leafHeight);
         }
     
         else
-        {
-           ellipse(leafX + leafSize / 2.0, leafY, leafSize, leafHeight);
+        {  
+           leafCentreX = leafX + leafSize / 2.0;
+           ellipse(leafCentreX, leafY, leafSize, leafHeight);
         }
+        
+        float dx = (mouseX - leafCentreX) / (leafSize / 2.0);
+        float dy = (mouseY - leafY) / (leafHeight / 2.0);
+        
+        boolean inside = (dx * dx + dy * dy <= 1);
+        
+        if(mousePressed && inside)
+        {
+           selectedObservation = observations.get(i);
+        }             
         whatsappLeafIndex++;
     }
     
@@ -279,15 +320,29 @@ void draw()
         int leafY = 480 - (safariLeafIndex * 20);
         fill(217,91,32);
         noStroke();
+        float leafCentreX = 0;
         if (safariLeafIndex % 2 == 0)
         {
-           ellipse(leafX - leafSize / 2.0, leafY, leafSize, leafHeight);
+           leafCentreX = leafX - leafSize / 2.0;
+           ellipse(leafCentreX, leafY, leafSize, leafHeight);
         }
     
         else
-        {
-           ellipse(leafX + leafSize / 2.0, leafY, leafSize, leafHeight);
+        {  
+           leafCentreX = leafX + leafSize / 2.0;
+           ellipse(leafCentreX, leafY, leafSize, leafHeight);
         }
+        
+        float dx = (mouseX - leafCentreX) / (leafSize / 2.0);
+        float dy = (mouseY - leafY) / (leafHeight / 2.0);
+        
+        boolean inside = (dx * dx + dy * dy <= 1);
+        
+        if(mousePressed && inside)
+        {
+           selectedObservation = observations.get(i);
+        }   
+        
         safariLeafIndex++;
     }
     
@@ -297,18 +352,39 @@ void draw()
         int leafY = 480 - (tachimangaLeafIndex * 20);
         fill(85,53,140);
         noStroke();
+        float leafCentreX = 0;
         if (tachimangaLeafIndex % 2 == 0)
         {
-           ellipse(leafX - leafSize / 2.0, leafY, leafSize, leafHeight);
+           leafCentreX = leafX - leafSize / 2.0;
+           ellipse(leafCentreX, leafY, leafSize, leafHeight);
         }
     
         else
-        {
-           ellipse(leafX + leafSize / 2.0, leafY, leafSize, leafHeight);
+        { 
+           leafCentreX = leafX + leafSize / 2.0;
+           ellipse(leafCentreX, leafY, leafSize, leafHeight);
         }
-        tachimangaLeafIndex++;
+        
+        float dx = (mouseX - leafCentreX) / (leafSize / 2.0);
+        float dy = (mouseY - leafY) / (leafHeight / 2.0);
+        
+        boolean inside = (dx * dx + dy * dy <= 1);
+        
+        if(mousePressed && inside)
+        {
+           selectedObservation = observations.get(i);
+        }   
+        
+        tachimangaLeafIndex++;       
     }   
   } 
+  
+  if (selectedObservation != null)
+  {
+    fill(0);
+    textSize(12);
+    text(selectedObservation.app + " | " + selectedObservation.date + " | " + selectedObservation.minutes + " minutes ", 300, 65);
+  }
 }
 
 class Observation
