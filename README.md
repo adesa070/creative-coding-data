@@ -1,22 +1,32 @@
-# Screen Time Garden
+# Screen Time Patterns – Dear Data 100
 
 ## Project Overview
-Screen Time Garden is my Creative Coding and Dear Data 100 project. It explores my daily digital attention by tracking the amount of time I spend using five applications.
+An interactive data visualisation developed using Processing for my Creative Coding module at City St George's, University of London.
 
-## Data Collection
-I am collecting daily screen-time data for:
-- TikTok
-- Discord
-- WhatsApp
-- Safari
-- TachiManga
-
-Each observation records the date, application, minutes spent and category.
+## Dataset
+The project contains 100 screen time observations collected across 20 days for five apps: TikTok, Discord, WhatsApp, Safari and Tachimanga.
 
 ## Visualisation
-The project uses Processing (Java) to represent each application as a plant. The height of each plant is based on the application's average daily screen time, calculated from the collected observations rather than individual daily readings.
+- Each plant represents a different app.
+- Each leaf represents an individual screen time observation.
+- Larger leaves represent more minutes spent on an app.
+- Leaves alternate between either side of the stem.
 
-## Progress
-- Collected 100 data observations.
-- Created a Processing sketch.
-- Used average screen-time values to calculate plant heights.
+## Interaction
+Click on any leaf to display its app name, date and screen time in minutes below the title.
+
+## Programming Concepts
+- Classes, objects and constructors
+- ArrayLists
+- CSV data loading
+- Methods and parameters
+- Loops and conditional statements
+- Data mapping
+- Ellipse collision detection
+- Mouse interaction
+
+## How to Run
+1. Download the repository.
+2. Open the ScreenTimePatterns folder.
+3. Open ScreenTimePatterns.pde in Processing.
+4. Run the sketch and click on individual leaves to explore the data.
